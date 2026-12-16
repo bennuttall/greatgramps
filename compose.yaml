@@ -1,0 +1,19 @@
+services:
+  grgr:
+    image: greatgramps:${DEBIAN_RELEASE:-trixie}
+    build:
+      context: .
+      args:
+        DEBIAN_RELEASE: ${DEBIAN_RELEASE:-trixie}
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    environment:
+      GREATGRAMPS_CONFIG: /site/config.yml
+      GRAMPSDB: ${GRAMPSDB:?Set GRAMPSDB in .env to the full path of your grampsdb directory}
+    volumes:
+      # config.yml is read from here, and the site is written to www
+      - .:/site
+      # Mounted at the same path as on the host, because Gramps stores absolute media paths
+      - type: bind
+        source: ${GRAMPSDB}
+        target: ${GRAMPSDB}
+        read_only: true

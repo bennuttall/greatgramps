@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -1340,7 +1341,7 @@ def init_config(
         if answer not in ('y', 'yes'):
             raise typer.Exit(0)
 
-    grampsdb_dir = Path(GRAMPS_DATA_DIR) / "grampsdb"
+    grampsdb_dir = (Path(GRAMPS_DATA_DIR) / "grampsdb").resolve()
     discovered = []
     if grampsdb_dir.is_dir():
         for entry in sorted(grampsdb_dir.iterdir()):
@@ -1502,8 +1503,10 @@ def init_config(
 
     env_line = f"GREATGRAMPS_CONFIG={output.resolve()}"
     env_file = Path(".env")
-    write_env = True
-    if env_file.exists():
+    env_config = os.environ.get("GREATGRAMPS_CONFIG")
+    # No need for .env if the environment already points at this file, e.g. in Docker
+    write_env = not (env_config and Path(env_config).resolve() == output.resolve())
+    if write_env and env_file.exists():
         console.print(f"\n[yellow].env already exists.[/yellow]")
         console.print(f"  Will add: {env_line}")
         try:

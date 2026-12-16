@@ -1,0 +1,7 @@
+*
+!docker-entrypoint.sh
+!greatgramps
+!LICENSE.txt
+!pyproject.toml
+!README.md
+**/__pycache__
