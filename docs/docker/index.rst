@@ -38,6 +38,13 @@ database format. The default is Gramps 6.0. If you use Gramps 5.1, add this to `
 
 If the build fails with ``ValueError: not enough values to unpack``, the versions don't match.
 
+Language
+--------
+
+Gramps translates names such as place types, and sorts, according to your locale. This is taken from
+the ``LANG`` environment variable. To use a different one, set it in your shell when running a
+command, e.g. ``LANG=en_GB.UTF-8 docker compose run --rm grgr build``.
+
 Usage
 =====
 

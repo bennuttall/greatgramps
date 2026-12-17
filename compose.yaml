@@ -7,6 +7,8 @@ services:
         DEBIAN_RELEASE: ${DEBIAN_RELEASE:-trixie}
     user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
     environment:
+      # Gramps translates and sorts according to the locale
+      LANG: ${LANG:-en_US.UTF-8}
       GREATGRAMPS_CONFIG: /site/config.yml
       GRAMPSDB: ${GRAMPSDB:?Set GRAMPSDB in .env to the full path of your grampsdb directory}
     volumes:
