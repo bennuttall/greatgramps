@@ -7,6 +7,7 @@ from gramps.gen.db import DBMODE_R
 from gramps.gen.lib import AttributeType
 from gramps.gen.lib.eventtype import EventType
 from gramps.gen.utils.alive import probably_alive
+from gramps.gen.utils.file import media_path, media_path_full
 from gramps.gen.utils.place import conv_lat_lon
 
 
@@ -15,12 +16,30 @@ def event_url_slug(gramps_id):
     return re.sub(r'[^\w-]', '_', gramps_id).strip('_') or gramps_id
 
 
+_media_base_warned = set()
+
+
 def _resolve_media_path(db, path, db_path):
-    p = Path(path)
-    if not p.is_absolute():
-        base = db.get_mediapath() or db_path
-        p = Path(base) / p
-    return p
+    """The full path of a media file, found the way Gramps finds it.
+
+    A relative path is relative to the tree's base media path, which may itself be relative to the
+    tree's directory or contain ``~`` and environment variables. If the file is not there, the tree's
+    directory is tried too, e.g. when the base path was set on another computer.
+    """
+    full = Path(media_path_full(db, path))
+    if full.is_file() or Path(path).is_absolute():
+        return full
+    fallback = Path(db_path) / path
+    if not fallback.is_file():
+        return full
+    base = media_path(db)
+    if base not in _media_base_warned:
+        _media_base_warned.add(base)
+        print(f"  WARNING: media files were not found in the tree's base media path, {base}, so "
+              f"the tree's directory is being used. To fix this, in Gramps set the base path for "
+              f"relative media paths (in Preferences) to the right directory, or to '.' for the "
+              f"tree's directory")
+    return fallback
 
 
 def open_db(db_path):

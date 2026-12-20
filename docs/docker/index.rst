@@ -68,8 +68,16 @@ After updating greatgramps with ``git pull``, rebuild the image with ``docker co
 Your database is mounted read-only, so commands which modify it, such as ``grgr add-person``, can't
 be used in Docker.
 
-Media outside the database directory
-------------------------------------
+Media
+-----
+
+Gramps finds media with relative paths in the tree's base media path, which is set in Gramps's
+Preferences as the **Base path for relative media paths**. If your media is in the tree's directory,
+set this to ``.``, so it works wherever the tree is, including in Docker and on other computers. If
+a file isn't found there, greatgramps looks in the tree's directory instead, and warns.
+
+Media outside the tree's directory
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Only the ``grampsdb`` directory is shared with the container. If your media files are elsewhere,
 share that directory too, at the same path, by creating a ``compose.override.yaml``:
