@@ -21,7 +21,7 @@ ExcludablePage = Literal[
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file='.env', env_prefix='greatgramps_')
+    model_config = SettingsConfigDict(env_file='.env', env_prefix='greatgramps_', extra='ignore')
 
     config: FilePath
 

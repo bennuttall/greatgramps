@@ -36,7 +36,11 @@ which features a generated family tree showcasing what greatgramps can build fro
 
 ## Installation
 
-Install Gramps first. See the [Gramps installation instructions](https://gramps-project.org/wiki/index.php/Download).
+On Windows, see [Windows](https://greatgramps.readthedocs.io/en/latest/windows/). If you can't
+easily install Gramps as a Python package, such as on a Mac, you can
+[use Docker](https://greatgramps.readthedocs.io/en/latest/docker/) instead.
+
+Otherwise, install Gramps first. See the [Gramps installation instructions](https://gramps-project.org/wiki/index.php/Download).
 
 Also install PyICU for locale-aware sorting, via your platform's package manager (otherwise Gramps
 logs a warning and falls back to less accurate sorting of names and places). On Debian/Ubuntu:

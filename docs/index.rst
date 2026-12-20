@@ -42,8 +42,9 @@ which features a generated family tree showcasing what greatgramps can build fro
 Installation
 ============
 
-Install Gramps first. See the `Gramps installation instructions
-<https://gramps-project.org/wiki/index.php/Download>`_.
+On Windows, see :doc:`windows/index`. If you can't easily install Gramps as a Python package,
+such as on a Mac, see :doc:`docker/index`. Otherwise, install Gramps first. See the
+`Gramps installation instructions <https://gramps-project.org/wiki/index.php/Download>`_.
 
 Also install PyICU for locale-aware sorting, via your platform's package manager (otherwise Gramps
 logs a warning and falls back to less accurate sorting of names and places). On Debian/Ubuntu:
@@ -95,6 +96,8 @@ Table of Contents
     :titlesonly:
 
     overview/index
+    docker/index
+    windows/index
     config/index
     features/index
     templates/index
