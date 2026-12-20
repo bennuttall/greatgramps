@@ -36,7 +36,8 @@ which features a generated family tree showcasing what greatgramps can build fro
 
 ## Installation
 
-If you can't easily install Gramps as a Python package, such as on a Mac, you can
+On Windows, see [Windows](https://greatgramps.readthedocs.io/en/latest/windows/). If you can't
+easily install Gramps as a Python package, such as on a Mac, you can
 [use Docker](https://greatgramps.readthedocs.io/en/latest/docker/) instead.
 
 Otherwise, install Gramps first. See the [Gramps installation instructions](https://gramps-project.org/wiki/index.php/Download).

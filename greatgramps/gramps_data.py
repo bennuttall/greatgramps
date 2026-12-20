@@ -24,18 +24,27 @@ def _resolve_media_path(db, path, db_path):
 
     A relative path is relative to the tree's base media path, which may itself be relative to the
     tree's directory or contain ``~`` and environment variables. If the file is not there, the tree's
-    directory is tried too, e.g. when the base path was set on another computer.
+    directory is tried too, e.g. when the base path was set on another computer. Backslashes in
+    relative paths, from Gramps on Windows, are treated as directory separators.
     """
     full = Path(media_path_full(db, path))
     if full.is_file() or Path(path).is_absolute():
         return full
+    if '\\' in path:
+        # Gramps on Windows stores relative paths with backslashes
+        path = path.replace('\\', '/')
+        full = Path(media_path_full(db, path))
+        if full.is_file():
+            return full
     fallback = Path(db_path) / path
     if not fallback.is_file():
         return full
-    base = media_path(db)
-    if base not in _media_base_warned:
-        _media_base_warned.add(base)
-        print(f"  WARNING: media files were not found in the tree's base media path, {base}, so "
+    setting = db.get_mediapath()
+    if setting not in _media_base_warned:
+        _media_base_warned.add(setting)
+        base = f"the tree's base media path, {setting}" if setting else (
+            f"{media_path(db)}, which Gramps uses when no base media path is set")
+        print(f"  WARNING: media files were not found in {base}, so "
               f"the tree's directory is being used. To fix this, in Gramps set the base path for "
               f"relative media paths (in Preferences) to the right directory, or to '.' for the "
               f"tree's directory")
