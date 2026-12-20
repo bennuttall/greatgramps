@@ -1344,7 +1344,8 @@ def init_config(
     grampsdb_dir = (Path(GRAMPS_DATA_DIR) / "grampsdb").resolve()
     discovered = []
     if grampsdb_dir.is_dir():
-        for entry in sorted(grampsdb_dir.iterdir()):
+        # grampsdb_dir may be a single tree itself, e.g. when Docker's GRAMPSDB points at one
+        for entry in [grampsdb_dir, *sorted(grampsdb_dir.iterdir())]:
             name_file = entry / "name.txt"
             if entry.is_dir() and name_file.exists():
                 discovered.append((entry, name_file.read_text().strip()))
@@ -1384,10 +1385,13 @@ def init_config(
             except KeyboardInterrupt:
                 console.print("\nCancelled.")
                 raise typer.Exit(0)
+            if not raw:
+                continue
             db_path = Path(raw).expanduser()
-            if db_path.exists():
+            # Gramps would create a new, empty database in a directory without one
+            if (db_path / "sqlite.db").is_file():
                 break
-            console.print(f"[red]Not found: {db_path}[/red]")
+            console.print(f"[red]No Gramps database found in: {db_path}[/red]")
 
     db = SQLite()
     db.load(str(db_path), mode=DBMODE_R)
@@ -1397,6 +1401,9 @@ def init_config(
             [db.get_person_from_handle(h) for h in db.get_person_handles()],
             key=lambda p: p.get_gramps_id(),
         )
+        if not all_people:
+            console.print(f"[red]There are no people in the database at {db_path}[/red]")
+            raise typer.Exit(1)
 
         def _match_people(query: str) -> list:
             q = query.lower()

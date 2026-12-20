@@ -26,6 +26,10 @@ Create a ``.env`` file in this directory with the full path of your ``grampsdb``
 
 Use ``${HOME}`` rather than ``~``, which is not expanded here.
 
+``GRAMPSDB`` can also be the directory of a single tree, the one containing ``sqlite.db``. Either way,
+it is available at the same path inside the container, so ``config.yml`` can use the same paths as
+on your computer.
+
 Gramps version
 --------------
 
